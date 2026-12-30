@@ -213,6 +213,13 @@ Build the loop. But build it like someone who intends to stay the engineer, not 
 | `  -i, --iterations <n>` | Override `budget.max_iterations` |
 | `  -b, --budget <usd>` | Override `budget.max_usd` |
 | `  -v, --verbose` | Print full step outputs |
+| `  --json` | Print only the final run result as one JSON object on stdout |
+
+Use `loopflow run test-and-fix --json` to capture the outcome, iteration count
+(`iterationsUsed`), total cost (`costUsd`) and `steps` with session IDs when
+available. A failed run still prints its result. JSON mode suppresses progress,
+verbose output and dry-run prompts. Configuration errors happen before there
+is a run result and are reported on stderr.
 
 Exit codes: `0` success · `1` loop failed (gate exhausted, budget, error) · `2` configuration error. Cron- and CI-friendly.
 

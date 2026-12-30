@@ -11,21 +11,29 @@ export interface RunCommandOptions {
   iterations?: number;
   budget?: number;
   verbose?: boolean;
+  json?: boolean;
 }
 
 /** Run a loop and report progress. Returns process exit code. */
 export async function run(root: string, name: string, options: RunCommandOptions): Promise<number> {
   const loop = loadLoop(root, name);
-  log.header(`Running loop "${loop.name}"${options.dryRun ? " (dry run)" : ""}`);
-  if (loop.description) log.dim(loop.description);
+  if (!options.json) {
+    log.header(`Running loop "${loop.name}"${options.dryRun ? " (dry run)" : ""}`);
+    if (loop.description) log.dim(loop.description);
+  }
 
   const result = await runLoop(loop, {
     root,
     dryRun: options.dryRun,
     maxIterationsOverride: options.iterations,
     budgetUsdOverride: options.budget,
-    events: reporter(options),
+    events: options.json ? undefined : reporter(options),
   });
+
+  if (options.json) {
+    console.log(JSON.stringify(result));
+    return result.outcome === "success" ? 0 : 1;
+  }
 
   return report(result);
 }
