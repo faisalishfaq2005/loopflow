@@ -46,6 +46,7 @@ program
   .option("-i, --iterations <n>", "override max iterations", parsePositiveInt)
   .option("-b, --budget <usd>", "override budget in USD", parsePositiveFloat)
   .option("-v, --verbose", "print full step outputs")
+  .option("--json", "print only the final run result as JSON")
   .action(async (name: string, options: Parameters<typeof run>[2]) => {
     process.exitCode = await run(process.cwd(), name, options);
   });
